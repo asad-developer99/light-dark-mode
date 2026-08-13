@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Toggle</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --x: 50%;
+            --y: 50%;
+        }
+
+        body {
+            font-family: "Bricolage Grotesque", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fafc;
+            color: #1e293b;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .card {
+            width: 400px;
+            padding: 1.5rem 2rem;
+            background: white;
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            border-radius: 18px;
+            position: relative;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark .card {
+            background: #1e293b;
+            border-color: rgba(51, 65, 85, 0.5);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        body.dark .card-title {
+            color: #ffffff;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: #1e293b;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .theme-toggle svg {
+            fill: #f1f5f9;
+        }
+
+        .card-description {
+            line-height: 1.4;
+            opacity: 0.8;
+            margin-bottom: 1.4rem;
+            font-size: 14px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.75rem;
+            border-radius: 50%;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        body.dark .feature-icon {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .cta-button {
+            padding: 0.8rem;
+            padding-inline: 2rem;
+            background: #000000;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark .cta-button {
+            background: #ffffff;
+            color: #000000;
+        }
+
+
+        @keyframes reveal-in {
+            from {
+                clip-path: circle(0% at var(--x) var(--y));
+            }
+            to {
+                clip-path: circle(150% at var(--x) var(--y));
+            }
+        }
+
+        ::view-transition-new(root) {
+            animation: reveal-in 0.6s ease-in-out forwards;
+            z-index: 2;
+        }
+
+        ::view-transition-old(root) {
+            animation: none;
+            z-index: 1;
+        }
+
+        ::view-transition-image-pair(root) {
+            isolation: isolate;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 90%;
+                padding: 1.5rem;
+            }
+            .theme-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <svg class="moon-icon" height="512" viewBox="0 0 512 512" width="512" xmlns="http://www.w3.org/2000/svg"><title/><path d="M264,480A232,232,0,0,1,32,248C32,154,86,69.72,169.61,33.33a16,16,0,0,1,21.06,21.06C181.07,76.43,176,104.66,176,136c0,110.28,89.72,200,200,200,31.34,0,59.57-5.07,81.61-14.67a16,16,0,0,1,21.06,21.06C442.28,426,358,480,264,480Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <path d="M256,144c-61.75,0-112,50.25-112,112s50.25,112,112,112s112-50.25,112-112S317.75,144,256,144z M256,336    c-44.188,0-80-35.812-80-80c0-44.188,35.812-80,80-80c44.188,0,80,35.812,80,80C336,300.188,300.188,336,256,336z M256,112    c8.833,0,16-7.167,16-16V64c0-8.833-7.167-16-16-16s-16,7.167-16,16v32C240,104.833,247.167,112,256,112z M256,400    c-8.833,0-16,7.167-16,16v32c0,8.833,7.167,16,16,16s16-7.167,16-16v-32C272,407.167,264.833,400,256,400z M380.438,154.167    l22.625-22.625c6.25-6.25,6.25-16.375,0-22.625s-16.375-6.25-22.625,0l-22.625,22.625c-6.25,6.25-6.25,16.375,0,22.625    S374.188,160.417,380.438,154.167z M131.562,357.834l-22.625,22.625c-6.25,6.249-6.25,16.374,0,22.624s16.375,6.25,22.625,0    l22.625-22.624c6.25-6.271,6.25-16.376,0-22.625C147.938,351.583,137.812,351.562,131.562,357.834z M112,256    c0-8.833-7.167-16-16-16H64c-8.833,0-16,7.167-16,16s7.167,16,16,16h32C104.833,272,112,264.833,112,256z M448,240h-32    c-8.833,0-16,7.167-16,16s7.167,16,16,16h32c8.833,0,16-7.167,16-16S456.833,240,448,240z M131.541,154.167    c6.251,6.25,16.376,6.25,22.625,0c6.251-6.25,6.251-16.375,0-22.625l-22.625-22.625c-6.25-6.25-16.374-6.25-22.625,0    c-6.25,6.25-6.25,16.375,0,22.625L131.541,154.167z M380.459,357.812c-6.271-6.25-16.376-6.25-22.625,0    c-6.251,6.25-6.271,16.375,0,22.625l22.625,22.625c6.249,6.25,16.374,6.25,22.624,0s6.25-16.375,0-22.625L380.459,357.812z"/>
+        </svg>
+    </button>
+    
+    <div class="card">
+        <h2 class="card-title">HankTheTank.</h2>
+        
+        <p class="card-description">
+            A beautiful, soft card component with smooth clip-path transitions and elegant design patterns.
+        </p>
+        
+        <ul class="feature-list">
+            <li class="feature-item">
+                <span class="feature-icon">✓</span>
+                Smooth clip-path transitions
+            </li>
+            <li class="feature-item">
+                <span class="feature-icon">✓</span>
+                Clean minimal design
+            </li>
+            <li class="feature-item">
+                <span class="feature-icon">✓</span>
+                Responsive layout
+            </li>
+        </ul>
+        
+        <button class="cta-button">Get Started</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeButton = document.getElementById('themeToggle');
+            const rootElement = document.documentElement;
+            let isDarkMode = false;
+
+            const applyTheme = (isDark) => {
+                isDarkMode = isDark;
+                const moonIcon = themeButton.querySelector('.moon-icon');
+                const sunIcon = themeButton.querySelector('.sun-icon');
+                
+                if (isDark) {
+                    document.body.classList.add('dark');
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    document.body.classList.remove('dark');
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            };
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme) {
+                isDarkMode = savedTheme === 'dark';
+            } else {
+                isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            
+            applyTheme(isDarkMode);
+
+            themeButton.addEventListener('click', () => {
+                const newTheme = !isDarkMode;
+                
+                const rect = themeButton.getBoundingClientRect();
+                x = rect.left + rect.width / 2;
+                y = rect.top + rect.height / 2;
+                
+                if (!document.startViewTransition) {
+                    applyTheme(newTheme);
+                    return;
+                }
+                const transition = document.startViewTransition(() => {
+                    applyTheme(newTheme);
+                });
+                transition.ready.then(() => {
+                    rootElement.style.setProperty('--x', `${x}px`);
+                    rootElement.style.setProperty('--y', `${y}px`);
+                }).catch(error => {
+                    console.error("Error:", error);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
